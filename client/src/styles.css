@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* PawRescue Nature-Inspired Emerald / Slate Theme */
+    --background: 130 18% 97%;
+    --foreground: 145 22% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 145 22% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 145 22% 13%;
+
+    --primary: 153 50% 28%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 140 14% 93%;
+    --secondary-foreground: 153 35% 18%;
+
+    --muted: 140 10% 93%;
+    --muted-foreground: 145 10% 46%;
+
+    --accent: 145 18% 92%;
+    --accent-foreground: 153 40% 18%;
+
+    --destructive: 0 74% 54%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 140 14% 88%;
+    --input: 140 14% 88%;
+    --ring: 153 50% 28%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* PawRescue Nature-Inspired Emerald / Obsidian Dark Theme */
+    --background: 155 24% 7%;
+    --foreground: 140 20% 95%;
+
+    --card: 155 22% 10%;
+    --card-foreground: 140 20% 95%;
+
+    --popover: 155 22% 10%;
+    --popover-foreground: 140 20% 95%;
+
+    --primary: 153 60% 45%;
+    --primary-foreground: 155 50% 8%;
+
+    --secondary: 155 18% 15%;
+    --secondary-foreground: 145 25% 90%;
+
+    --muted: 155 16% 14%;
+    --muted-foreground: 150 12% 62%;
+
+    --accent: 155 20% 16%;
+    --accent-foreground: 140 25% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 155 16% 18%;
+    --input: 155 16% 18%;
+    --ring: 153 60% 45%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1,
+      "ss01" 1,
+      "ss02" 1;
+    font-family:
+      "Inter",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family:
+      "Plus Jakarta Sans",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Smooth View Transition (Hardware-Accelerated Circular Ripple) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 99999;
+}
+
+/* Fallback smooth transition for browsers without View Transitions */
+html.theme-transition body,
+html.theme-transition header,
+html.theme-transition aside,
+html.theme-transition main,
+html.theme-transition .bg-card,
+html.theme-transition .bg-background,
+html.theme-transition .bg-muted,
+html.theme-transition .border-border {
+  transition:
+    background-color 0.65s cubic-bezier(0.25, 1, 0.35, 1),
+    border-color 0.65s cubic-bezier(0.25, 1, 0.35, 1),
+    color 0.5s cubic-bezier(0.25, 1, 0.35, 1) !important;
+}
+
+/* GSAP UI Inspired Micro-Interactions */
+.gsap-card-hover {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.gsap-card-hover:hover {
+  transform: translateY(-3px) scale(1.01);
+}
+
+.dark .gsap-card-hover:hover {
+  box-shadow:
+    0 12px 28px -6px rgba(0, 0, 0, 0.6),
+    0 0 16px -3px rgba(46, 196, 125, 0.15);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.975);
+  transition: transform 0.1s ease;
+}
+
+/* Custom helper animations and pet graphics */
+.pet-art-bg-0 {
+  background: linear-gradient(135deg, #f2ece1 0%, #e6dfd2 100%);
+}
+
+.pet-art-bg-1 {
+  background: linear-gradient(135deg, #eaf1e8 0%, #d8e5d5 100%);
+}
+
+.pet-art-bg-2 {
+  background: linear-gradient(135deg, #f7ebe6 0%, #ebd8d1 100%);
+}
+
+.pet-art-bg-3 {
+  background: linear-gradient(135deg, #ebf1f6 0%, #d8e4ee 100%);
+}
+
+.dark .pet-art-bg-0 {
+  background: linear-gradient(135deg, #1d2b22 0%, #142019 100%);
+}
+
+.dark .pet-art-bg-1 {
+  background: linear-gradient(135deg, #1b2820 0%, #121e17 100%);
+}
+
+.dark .pet-art-bg-2 {
+  background: linear-gradient(135deg, #2a1f1a 0%, #1d1612 100%);
+}
+
+.dark .pet-art-bg-3 {
+  background: linear-gradient(135deg, #1a242c 0%, #121a20 100%);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(44, 181, 110, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(44, 181, 110, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(44, 181, 110, 0);
+  }
+}
+
+.beacon-pulse {
+  animation: pulse-ring 2s infinite;
+}
+
+/* Subtle noise grain texture overlay (3-4% opacity) */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  pointer-events: none;
+}
+
+/* Floating paw animations */
+@keyframes float-slow-1 {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(-6px, -14px) rotate(6deg);
+  }
+}
+
+@keyframes float-slow-2 {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(8px, 12px) rotate(-6deg);
+  }
+}
+
+@keyframes float-slow-3 {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(-8px, 10px) rotate(-5deg);
+  }
+}
+
+.float-paw-1 {
+  animation: float-slow-1 10s ease-in-out infinite;
+}
+
+.float-paw-2 {
+  animation: float-slow-2 12s ease-in-out infinite;
+}
+
+.float-paw-3 {
+  animation: float-slow-3 8.5s ease-in-out infinite;
+}
