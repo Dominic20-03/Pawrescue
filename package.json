@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client",
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",
     "db:generate": "npm run prisma:generate --prefix server",
     "db:migrate": "npm run prisma:migrate --prefix server",

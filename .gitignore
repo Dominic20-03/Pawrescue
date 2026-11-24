@@ -30,8 +30,11 @@ server/node_modules/
 # ==========================================
 dist/
 client/dist/
+server/dist/
 build/
 .output/
+*.tsbuildinfo
+*.d.ts.map
 
 # ==========================================
 # 4. Database Files & Backups
