@@ -78,39 +78,34 @@ Adoption Application (APP-####) → [Admin Transaction Approval] → Adopted (AD
 
 ## Project Structure
 
+Only the main entry points and feature modules are listed below so key paths are easy to locate:
+
 ```text
 pawrescue/
-├── package.json                  # Root orchestration scripts (dev, build, typecheck, db:*)
-├── .gitignore                    # Protects .env files, node_modules, builds, logs, DB dumps
-├── client/                       # React + TypeScript + Vite frontend
-│   ├── index.html
-│   ├── vite.config.ts            # Vite bundler config + /api proxy to :5000
-│   ├── tsconfig.json
+├── package.json                        # Root workspace scripts (dev, build, typecheck, db:*)
+├── client/                             # React + TypeScript + Vite Frontend
+│   ├── vite.config.ts                  # Vite config & /api proxy to backend (:5000)
 │   └── src/
-│       ├── main.tsx & App.tsx    # App bootstrap & hash-based role routing
-│       ├── api.ts                # Fetch wrapper with Bearer JWT injection
-│       ├── types/index.ts        # Shared frontend domain types
-│       ├── context/              # AuthContext, ThemeContext
-│       ├── lib/                  # useLoad, useNotice hooks & cn utility
-│       ├── components/           # Layout, SidebarNav, UI primitives & Radix ui/*
-│       └── pages/                # Auth, Dashboard, Pets, Reports, Operations, Applications, Medical, Shelters, UserManagement
-└── server/                       # Express + TypeScript + Prisma backend
-    ├── README.md                 # Detailed backend architecture & API guide
-    ├── .env.example              # Environment template
-    ├── tsconfig.json
+│       ├── main.tsx                    # React entrypoint & providers
+│       ├── App.tsx                     # Role-based routing & auth gate
+│       ├── api.ts                      # API request wrapper with JWT header
+│       ├── types/index.ts              # Shared TypeScript interfaces & enums
+│       ├── context/                    # AuthContext.tsx, ThemeContext.tsx
+│       ├── components/                 # Layout.tsx, UI.tsx, sidebar-nav.tsx & ui/*
+│       └── pages/                      # Auth, Dashboard, Reports, Pets, Operations, Applications, Medical, Shelters, UserManagement
+└── server/                             # Express + TypeScript + Prisma Backend
+    ├── .env.example                    # Required environment variables template
     ├── prisma/
-    │   ├── schema.prisma         # PostgreSQL models, enums & sequence-backed IDs
-    │   ├── seed.ts               # Demo accounts, shelter, pets, report & sequence sync
-    │   └── manual-migrations/    # SQL scripts for migrating legacy IDs to sequential IDs
+    │   ├── schema.prisma               # PostgreSQL models, enums & ID sequences
+    │   └── seed.ts                     # Demo accounts, shelter, pets & seed data
     └── src/
-        ├── index.ts              # Express app, Helmet/CORS/rate-limiter & graceful shutdown
-        ├── db.ts                 # Singleton PrismaClient
-        ├── types.ts              # AuthUser, AuthRequest, JwtPayload
-        ├── middleware/auth.ts    # JWT auth & allow(...roles) middleware
-        └── routes/               # auth, reports, pets, assignments, operations, adoptions, dashboard, users
+        ├── index.ts                    # Express server, security middleware & route mounting
+        ├── db.ts                       # Singleton PrismaClient
+        ├── middleware/auth.ts          # JWT auth & role-based access control
+        └── routes/                     # auth, reports, pets, assignments, operations, adoptions, dashboard, users
 ```
 
-> For a deep dive into backend internals, see [`server/README.md`](./server/README.md).
+> For a full backend guide, see [`server/README.md`](./server/README.md).
 
 ---
 
