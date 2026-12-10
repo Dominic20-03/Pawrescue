@@ -3,8 +3,9 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
@@ -44,9 +45,6 @@ model RescueReport {
   id                String             @id @default(dbgenerated("('REP-'::text || (nextval('report_id_seq'::regclass))::text)"))
   reporterId        String
   petId             String?
-  petName           String?
-  species           String?
-  breed             String?
   animalDescription String
   location          String
   urgency           Urgency            @default(MEDIUM)
@@ -54,12 +52,12 @@ model RescueReport {
   status            ReportStatus       @default(PENDING)
   reviewedAt        DateTime?
   createdAt         DateTime           @default(now())
+  breed             String?
+  petName           String?
+  species           String?
   assignments       RescueAssignment[]
   pet               Pet?               @relation(fields: [petId], references: [id])
   reporter          User               @relation(fields: [reporterId], references: [id])
-
-  @@index([reporterId])
-  @@index([status])
 }
 
 model RescueAssignment {
@@ -74,10 +72,6 @@ model RescueAssignment {
   pet          Pet?             @relation(fields: [petId], references: [id])
   report       RescueReport     @relation(fields: [reportId], references: [id])
   volunteer    User             @relation("VolunteerAssignments", fields: [volunteerId], references: [id])
-
-  @@index([volunteerId])
-  @@index([reportId])
-  @@index([status])
 }
 
 model MedicalRecord {
@@ -91,9 +85,6 @@ model MedicalRecord {
   createdAt    DateTime @default(now())
   pet          Pet      @relation(fields: [petId], references: [id])
   recordedBy   User     @relation("RecordedMedicalRecords", fields: [recordedById], references: [id])
-
-  @@index([petId])
-  @@index([recordedById])
 }
 
 model Shelter {
@@ -115,9 +106,6 @@ model ShelterStay {
   notes     String?
   pet       Pet       @relation(fields: [petId], references: [id])
   shelter   Shelter   @relation(fields: [shelterId], references: [id])
-
-  @@index([shelterId])
-  @@index([petId])
 }
 
 model AdoptionApplication {
@@ -133,10 +121,6 @@ model AdoptionApplication {
   adoption        Adoption?
   applicant       User              @relation(fields: [applicantId], references: [id])
   pet             Pet               @relation(fields: [petId], references: [id])
-
-  @@index([applicantId])
-  @@index([petId])
-  @@index([status])
 }
 
 model Adoption {
@@ -149,8 +133,12 @@ model Adoption {
   adopter       User                @relation("Adopter", fields: [adopterId], references: [id])
   application   AdoptionApplication @relation(fields: [applicationId], references: [id])
   pet           Pet                 @relation(fields: [petId], references: [id])
+}
 
-  @@index([adopterId])
+model playing_with_neon {
+  id    Int    @id @default(autoincrement())
+  name  String
+  value Float? @db.Real
 }
 
 enum Role {
