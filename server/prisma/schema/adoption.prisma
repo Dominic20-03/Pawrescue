@@ -1,0 +1,32 @@
+model AdoptionApplication {
+  id              String            @id @default(dbgenerated("('APP-'::text || (nextval('app_id_seq'::regclass))::text)"))
+  petId           String
+  applicantId     String
+  livingSituation String
+  experience      String?
+  reason          String
+  status          ApplicationStatus @default(PENDING)
+  reviewedAt      DateTime?
+  createdAt       DateTime          @default(now())
+  adoption        Adoption?
+  applicant       User              @relation(fields: [applicantId], references: [id])
+  pet             Pet               @relation(fields: [petId], references: [id])
+}
+
+model Adoption {
+  id            String              @id @default(dbgenerated("('ADP-'::text || (nextval('adoption_id_seq'::regclass))::text)"))
+  applicationId String              @unique
+  petId         String              @unique
+  adopterId     String
+  adoptedAt     DateTime            @default(now())
+  notes         String?
+  adopter       User                @relation("Adopter", fields: [adopterId], references: [id])
+  application   AdoptionApplication @relation(fields: [applicationId], references: [id])
+  pet           Pet                 @relation(fields: [petId], references: [id])
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}

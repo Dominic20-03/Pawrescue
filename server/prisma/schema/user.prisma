@@ -1,0 +1,20 @@
+model User {
+  id             String                @id @default(dbgenerated("('USR-'::text || (nextval('user_id_seq'::regclass))::text)"))
+  name           String
+  email          String                @unique
+  passwordHash   String
+  phone          String?
+  role           Role                  @default(USER)
+  createdAt      DateTime              @default(now())
+  adoptions      Adoption[]            @relation("Adopter")
+  applications   AdoptionApplication[]
+  medicalRecords MedicalRecord[]       @relation("RecordedMedicalRecords")
+  assignments    RescueAssignment[]    @relation("VolunteerAssignments")
+  reports        RescueReport[]
+}
+
+enum Role {
+  USER
+  VOLUNTEER
+  ADMIN
+}

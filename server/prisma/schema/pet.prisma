@@ -1,0 +1,33 @@
+model Pet {
+  id             String                @id @default(dbgenerated("('PET-'::text || (nextval('pet_id_seq'::regclass))::text)"))
+  name           String
+  species        String
+  breed          String?
+  ageMonths      Int?
+  description    String?
+  healthStatus   HealthStatus          @default(UNKNOWN)
+  status         PetStatus             @default(IN_RESCUE)
+  createdAt      DateTime              @default(now())
+  adoption       Adoption?
+  applications   AdoptionApplication[]
+  medicalRecords MedicalRecord[]
+  assignments    RescueAssignment[]
+  reports        RescueReport[]
+  shelterStays   ShelterStay[]
+}
+
+enum PetStatus {
+  IN_RESCUE
+  IN_CARE
+  IN_SHELTER
+  AVAILABLE
+  ADOPTED
+}
+
+enum HealthStatus {
+  UNKNOWN
+  GOOD
+  FAIR
+  POOR
+  CRITICAL
+}

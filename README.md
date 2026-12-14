@@ -96,7 +96,7 @@ pawrescue/
 └── server/                             # Express + TypeScript + Prisma Backend
     ├── .env.example                    # Required environment variables template
     ├── prisma/
-    │   ├── schema.prisma               # PostgreSQL models, enums & ID sequences
+    │   ├── schema/*.prisma             # PostgreSQL models, enums & ID sequences
     │   └── seed.ts                     # Demo accounts, shelter, pets & seed data
     └── src/
         ├── index.ts                    # Express server, security middleware & route mounting

@@ -1,0 +1,52 @@
+model RescueReport {
+  id                String             @id @default(dbgenerated("('REP-'::text || (nextval('report_id_seq'::regclass))::text)"))
+  reporterId        String
+  petId             String?
+  animalDescription String
+  location          String
+  urgency           Urgency            @default(MEDIUM)
+  details           String?
+  status            ReportStatus       @default(PENDING)
+  reviewedAt        DateTime?
+  createdAt         DateTime           @default(now())
+  breed             String?
+  petName           String?
+  species           String?
+  assignments       RescueAssignment[]
+  pet               Pet?               @relation(fields: [petId], references: [id])
+  reporter          User               @relation(fields: [reporterId], references: [id])
+}
+
+model RescueAssignment {
+  id           String           @id @default(dbgenerated("('ASN-'::text || (nextval('assignment_id_seq'::regclass))::text)"))
+  reportId     String
+  volunteerId  String
+  petId        String?
+  status       AssignmentStatus @default(ASSIGNED)
+  progressNote String?
+  assignedAt   DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  pet          Pet?             @relation(fields: [petId], references: [id])
+  report       RescueReport     @relation(fields: [reportId], references: [id])
+  volunteer    User             @relation("VolunteerAssignments", fields: [volunteerId], references: [id])
+}
+
+enum Urgency {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum ReportStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum AssignmentStatus {
+  ASSIGNED
+  IN_PROGRESS
+  RESCUED
+  COMPLETED
+  CANCELLED
+}

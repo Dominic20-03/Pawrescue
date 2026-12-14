@@ -1,0 +1,33 @@
+model MedicalRecord {
+  id           String   @id @default(dbgenerated("('MED-'::text || (nextval('medical_id_seq'::regclass))::text)"))
+  petId        String
+  recordedById String
+  examination  String
+  diagnosis    String?
+  treatment    String?
+  visitDate    DateTime @default(now())
+  createdAt    DateTime @default(now())
+  pet          Pet      @relation(fields: [petId], references: [id])
+  recordedBy   User     @relation("RecordedMedicalRecords", fields: [recordedById], references: [id])
+}
+
+model Shelter {
+  id        String        @id @default(dbgenerated("('SHL-'::text || (nextval('shelter_id_seq'::regclass))::text)"))
+  name      String
+  address   String
+  capacity  Int
+  phone     String?
+  createdAt DateTime      @default(now())
+  stays     ShelterStay[]
+}
+
+model ShelterStay {
+  id        String    @id @default(dbgenerated("('STY-'::text || (nextval('stay_id_seq'::regclass))::text)"))
+  petId     String
+  shelterId String
+  checkIn   DateTime  @default(now())
+  checkOut  DateTime?
+  notes     String?
+  pet       Pet       @relation(fields: [petId], references: [id])
+  shelter   Shelter   @relation(fields: [shelterId], references: [id])
+}
