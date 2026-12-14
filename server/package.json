@@ -2,6 +2,9 @@
   "name": "pawrescue-api",
   "version": "1.0.0",
   "type": "module",
+  "prisma": {
+    "schema": "prisma/schema"
+  },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
