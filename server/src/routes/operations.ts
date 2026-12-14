@@ -1,17 +1,21 @@
 import { Router, type Response } from "express";
-import { prisma } from "../db.js";
 import { auth, allow } from "../middleware/auth.js";
 import type { AuthRequest } from "../types.js";
-import type { HealthStatus } from "@prisma/client";
+import { ServiceError } from "../services/errors.js";
+import {
+  checkoutShelterStay,
+  createMedicalRecord,
+  createShelter,
+  createShelterStay,
+  getMedicalRecords,
+  getShelters,
+} from "../services/operations.service.js";
 
 const r = Router();
 
 r.get("/medical", auth, allow("ADMIN", "VOLUNTEER"), async (_req: AuthRequest, res: Response) => {
   try {
-    const records = await prisma.medicalRecord.findMany({
-      include: { pet: true, recordedBy: { select: { name: true } } },
-      orderBy: { visitDate: "desc" },
-    });
+    const records = await getMedicalRecords();
     res.json(records);
   } catch (error) {
     console.error("GET MEDICAL RECORDS ERROR:", error);
@@ -36,27 +40,14 @@ r.post("/medical", auth, allow("ADMIN", "VOLUNTEER"), async (req: AuthRequest, r
       return;
     }
 
-    const record = await prisma.medicalRecord.create({
-      data: {
-        petId,
-        recordedById: req.user!.id,
-        examination: cleanExam,
-        diagnosis: diagnosis ? diagnosis.trim() : null,
-        treatment: treatment ? treatment.trim() : null,
-        visitDate: visitDate ? new Date(visitDate) : undefined,
-      },
-      include: { pet: true, recordedBy: { select: { name: true } } },
+    const record = await createMedicalRecord(req.user!.id, {
+      petId,
+      examination: cleanExam,
+      diagnosis,
+      treatment,
+      visitDate,
+      healthStatus,
     });
-
-    if (
-      healthStatus &&
-      ["GOOD", "FAIR", "POOR", "CRITICAL", "UNKNOWN"].includes(healthStatus)
-    ) {
-      await prisma.pet.update({
-        where: { id: petId },
-        data: { healthStatus: healthStatus as HealthStatus },
-      });
-    }
 
     res.status(201).json(record);
   } catch (error) {
@@ -67,10 +58,7 @@ r.post("/medical", auth, allow("ADMIN", "VOLUNTEER"), async (req: AuthRequest, r
 
 r.get("/shelters", auth, allow("ADMIN", "VOLUNTEER"), async (_req: AuthRequest, res: Response) => {
   try {
-    const shelters = await prisma.shelter.findMany({
-      include: { stays: { where: { checkOut: null }, include: { pet: true } } },
-      orderBy: { createdAt: "desc" },
-    });
+    const shelters = await getShelters();
     res.json(shelters);
   } catch (error) {
     console.error("GET SHELTERS ERROR:", error);
@@ -92,13 +80,11 @@ r.post("/shelters", auth, allow("ADMIN"), async (req: AuthRequest, res: Response
       return;
     }
 
-    const shelter = await prisma.shelter.create({
-      data: {
-        name: cleanName,
-        address: cleanAddress,
-        capacity: cap,
-        phone: phone ? String(phone).trim() : null,
-      },
+    const shelter = await createShelter({
+      name: cleanName,
+      address: cleanAddress,
+      capacity: cap,
+      phone,
     });
     res.status(201).json(shelter);
   } catch (error) {
@@ -115,42 +101,14 @@ r.post("/shelters/stays", auth, allow("ADMIN"), async (req: AuthRequest, res: Re
   }
 
   try {
-    const stay = await prisma.$transaction(async (tx) => {
-      const shelter = await tx.shelter.findUnique({
-        where: { id: shelterId },
-        include: { stays: { where: { checkOut: null } } },
-      });
-      if (!shelter) throw new Error("Shelter not found");
-      if (shelter.stays.length >= shelter.capacity) {
-        throw new Error("Shelter capacity has been reached");
-      }
-      const active = await tx.shelterStay.findFirst({
-        where: { petId, checkOut: null },
-      });
-      if (active) throw new Error("Pet already has an active shelter stay");
-
-      const s = await tx.shelterStay.create({
-        data: { petId, shelterId, notes: notes ? notes.trim() : null },
-      });
-      await tx.pet.update({
-        where: { id: petId },
-        data: { status: "IN_SHELTER" },
-      });
-      return s;
-    });
+    const stay = await createShelterStay({ petId, shelterId, notes });
     res.status(201).json(stay);
-  } catch (e: unknown) {
-    const message = e instanceof Error ? e.message : "Error";
-    const knownErrors = [
-      "Shelter not found",
-      "Shelter capacity has been reached",
-      "Pet already has an active shelter stay",
-    ];
-    if (knownErrors.includes(message)) {
-      res.status(400).json({ message });
+  } catch (error) {
+    if (error instanceof ServiceError) {
+      res.status(error.statusCode).json({ message: error.message });
       return;
     }
-    console.error("CREATE SHELTER STAY ERROR:", e);
+    console.error("CREATE SHELTER STAY ERROR:", error);
     res.status(500).json({ message: "Could not record shelter stay" });
   }
 });
@@ -161,14 +119,7 @@ r.patch(
   allow("ADMIN"),
   async (req: AuthRequest, res: Response) => {
     try {
-      const stay = await prisma.shelterStay.update({
-        where: { id: req.params.id as string },
-        data: { checkOut: new Date() },
-      });
-      await prisma.pet.update({
-        where: { id: stay.petId },
-        data: { status: "IN_CARE" },
-      });
+      const stay = await checkoutShelterStay(req.params.id as string);
       res.json(stay);
     } catch (error) {
       console.error("CHECKOUT STAY ERROR:", error);
