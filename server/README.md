@@ -44,7 +44,7 @@ server/
 ├── package.json
 ├── tsconfig.json
 ├── prisma/
-│   ├── schema.prisma
+│   ├── schema/*.prisma
 │   ├── seed.ts
 │   └── manual-migrations/
 │       ├── convert_all_ids_to_sequential.sql
@@ -93,7 +93,7 @@ Exports a single shared `prisma = new PrismaClient()` instance across all routes
 
 ---
 
-## 4. Database & Prisma Layer (`prisma/schema.prisma`)
+## 4. Database & Prisma Layer (`prisma/schema/*.prisma`)
 
 All primary keys use PostgreSQL sequences (`nextval(...)`) to generate readable prefixed IDs:
 
