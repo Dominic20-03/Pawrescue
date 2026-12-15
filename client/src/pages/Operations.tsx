@@ -93,8 +93,6 @@ export function Operations() {
             ? 'Coordinate volunteer dispatches and track field rescue milestones in real time.'
             : 'Your active rescue assignments and field progress logs.'
         }
-        action={user && user.role === 'ADMIN' ? 'Assign Volunteer' : null}
-        onAction={() => setAssignModal(true)}
       />
 
       <Table headers={['Rescue Target', 'Volunteer', 'Location', 'Operation Status', 'Assigned Date', 'Action']}>
@@ -120,18 +118,33 @@ export function Operations() {
               {new Date(a.assignedAt).toLocaleDateString()}
             </TableCell>
             <TableCell>
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 text-xs"
-                onClick={() => {
-                  setNewStatus(a.status);
-                  setProgressNote(a.progressNote || '');
-                  setProgressModal(a);
-                }}
-              >
-                Update Progress
-              </Button>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-8 text-xs"
+                  onClick={() => {
+                    setNewStatus(a.status);
+                    setProgressNote(a.progressNote || '');
+                    setProgressModal(a);
+                  }}
+                >
+                  Update Progress
+                </Button>
+                {user && user.role === 'ADMIN' && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="h-8 text-xs"
+                    onClick={() => {
+                      setForm({ reportId: a.reportId, volunteerId: '' });
+                      setAssignModal(true);
+                    }}
+                  >
+                    Assign Volunteer
+                  </Button>
+                )}
+              </div>
             </TableCell>
           </TableRow>
         ))}
