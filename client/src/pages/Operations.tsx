@@ -214,24 +214,6 @@ export function Operations() {
           size="md"
         >
           <form className="space-y-4" onSubmit={handleAssign}>
-            <Field label="Verified Rescue Alert" required>
-              <Select value={form.reportId} onValueChange={(val) => setForm({ ...form, reportId: val })} placeholder="Select a verified report">
-                <SelectTrigger className="w-full">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Verified Rescue Alerts</SelectLabel>
-                    {reports.map((r) => (
-                      <SelectItem key={r.id} value={r.id}>
-                        {r.animalDescription} — {r.location}
-                      </SelectItem>
-                    ))}
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-            </Field>
-
             <Field label="Volunteer" required>
               <Select value={form.volunteerId} onValueChange={(val) => setForm({ ...form, volunteerId: val })} placeholder="Select a volunteer">
                 <SelectTrigger className="w-full">
