@@ -383,7 +383,7 @@ export function Auth() {
                     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
                   }}
                 >
-                  <div className="overflow-hidden space-y-3.5">
+                  <div className="overflow-hidden space-y-3.5 p-1 -m-1">
                     <div className="space-y-1">
                       <label className="text-xs font-semibold text-stone-700">
                         Full Name <span className="text-rose-500">*</span>
@@ -393,7 +393,7 @@ export function Auth() {
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
                         placeholder="e.g. Alex Morgan"
-                        className="h-10 rounded-xl border-stone-200 bg-stone-50/60 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm"
+                        className="h-10 rounded-xl border-stone-200 bg-stone-50/60 hover:border-stone-300 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus-visible:outline-none focus-visible:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500/20 transition-all text-sm"
                       />
                     </div>
                     <div className="space-y-1">
@@ -402,7 +402,7 @@ export function Auth() {
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="+880 1700-000000"
-                        className="h-10 rounded-xl border-stone-200 bg-stone-50/60 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm"
+                        className="h-10 rounded-xl border-stone-200 bg-stone-50/60 hover:border-stone-300 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus-visible:outline-none focus-visible:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500/20 transition-all text-sm"
                       />
                     </div>
                   </div>
@@ -418,7 +418,7 @@ export function Auth() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="you@example.com"
-                    className="h-10 rounded-xl border-stone-200 bg-stone-50/60 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm"
+                    className="h-10 rounded-xl border-stone-200 bg-stone-50/60 hover:border-stone-300 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus-visible:outline-none focus-visible:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500/20 transition-all text-sm"
                   />
                 </div>
 
@@ -433,7 +433,7 @@ export function Auth() {
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
                     placeholder="At least 8 characters"
-                    className="h-10 rounded-xl border-stone-200 bg-stone-50/60 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm"
+                    className="h-10 rounded-xl border-stone-200 bg-stone-50/60 hover:border-stone-300 focus:bg-white focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus-visible:outline-none focus-visible:ring-offset-0 focus-visible:ring-2 focus-visible:ring-emerald-500/20 transition-all text-sm"
                   />
                 </div>
               </div>
