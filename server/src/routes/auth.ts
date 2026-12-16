@@ -7,7 +7,7 @@ import type { AuthRequest } from "../types.js";
 
 const router = Router();
 
-const tokenFor = (user: { id: string; role: string }) => {
+const tokenFor = (user: { id: string; role: string }) => {  //jwt token
   if (!process.env.JWT_SECRET) {
     throw new Error("JWT_SECRET is not configured");
   }
@@ -48,7 +48,7 @@ router.post("/register", async (req, res: Response) => {
     }
 
     const passwordHash = await bcrypt.hash(password, 12);
-    const user = await prisma.user.create({
+    const user = await prisma.user.create({       //user create
       data: {
         name: cleanName,
         email: cleanEmail,
@@ -57,7 +57,7 @@ router.post("/register", async (req, res: Response) => {
       },
     });
 
-    res.status(201).json({
+    res.status(201).json({               //token create send request
       token: tokenFor(user),
       user: {
         id: user.id,
