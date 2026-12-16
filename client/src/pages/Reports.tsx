@@ -38,6 +38,9 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 
+const REPORT_SPECIES = ['Cat', 'Dog', 'Bird', 'Cow', 'Goat', 'Sheep', 'Fish'] as const;
+const CUSTOM_SPECIES_OPTION = 'option';
+
 export function Reports() {
   const { user } = useAuth();
   const { data, reload, loading } = useLoad<RescueReport>('/reports');
@@ -48,6 +51,7 @@ export function Reports() {
   const [createModal, setCreateModal] = useState(false);
   const [reviewModal, setReviewModal] = useState<RescueReport | null>(null);
   const [rejectConfirm, setRejectConfirm] = useState<RescueReport | null>(null);
+  const [isCustomSpecies, setIsCustomSpecies] = useState(false);
 
   const [form, setForm] = useState({
     petName: '',
@@ -89,6 +93,7 @@ export function Reports() {
         })
       });
       setCreateModal(false);
+      setIsCustomSpecies(false);
       setForm({
         petName: '',
         species: 'Dog',
@@ -272,12 +277,45 @@ export function Reports() {
 
             <div className="grid grid-cols-2 gap-3">
               <Field label="Species" required>
-                <Input
-                  required
-                  value={form.species}
-                  onChange={(e) => setForm({ ...form, species: e.target.value })}
-                  placeholder="e.g. Dog, Cat, Bird"
-                />
+                <div className="space-y-2">
+                  <Select
+                    value={isCustomSpecies ? CUSTOM_SPECIES_OPTION : form.species}
+                    onValueChange={(val) => {
+                      if (val === CUSTOM_SPECIES_OPTION) {
+                        setIsCustomSpecies(true);
+                        setForm({ ...form, species: '' });
+                      } else {
+                        setIsCustomSpecies(false);
+                        setForm({ ...form, species: val });
+                      }
+                    }}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select species" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectLabel>Animal Species</SelectLabel>
+                        {REPORT_SPECIES.map((species) => (
+                          <SelectItem key={species} value={species}>
+                            {species}
+                          </SelectItem>
+                        ))}
+                        <SelectItem value={CUSTOM_SPECIES_OPTION}>
+                          option
+                        </SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                  {isCustomSpecies && (
+                    <Input
+                      required
+                      value={form.species}
+                      onChange={(e) => setForm({ ...form, species: e.target.value })}
+                      placeholder="Write animal species"
+                    />
+                  )}
+                </div>
               </Field>
               <Field label="Breed">
                 <Input
